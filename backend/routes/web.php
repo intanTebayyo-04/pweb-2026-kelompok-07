@@ -1,7 +1,50 @@
 <?php
 
+use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
+});
+
+// Autentikasi
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.process');
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+// Dashboard Admin
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/dashboard', function () {
+        return view('admin.dashboard');
+    })->name('admin.dashboard');
+
+    Route::resource('admin/students', StudentController::class)
+        ->except(['show', 'destroy'])
+        ->names('admin.students');
+
+    Route::patch('/admin/students/{student}/toggle-status', [StudentController::class, 'toggleStatus'])
+        ->name('admin.students.toggle-status');
+});
+
+// Dashboard Pengelola
+Route::middleware(['auth', 'role:pengelola'])->group(function () {
+    Route::get('/pengelola/dashboard', function () {
+        return view('pengelola.dashboard');
+    })->name('pengelola.dashboard');
+});
+
+// Dashboard Mahasiswa
+Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
+    Route::get('/mahasiswa/dashboard', function () {
+        return view('mahasiswa.dashboard');
+    })->name('mahasiswa.dashboard');
 });

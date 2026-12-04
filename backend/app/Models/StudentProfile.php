@@ -14,6 +14,7 @@ class StudentProfile extends Model
         'nim',
         'full_name',
         'program_studi',
+        'status',
     ];
 
     public function user(): BelongsTo
