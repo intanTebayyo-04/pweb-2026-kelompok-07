@@ -36,6 +36,8 @@
     }
 
     .menu-card {
+        display: block;
+        text-decoration: none;
         background: #FFFFFF;
         border: 1px solid #E5EAF1;
         border-radius: 12px;
@@ -86,11 +88,11 @@
         <span class="menu-status">Modul berikutnya</span>
     </div>
 
-    <div class="menu-card">
+    <a href="{{ route('mahasiswa.attendances.index') }}" class="menu-card">
         <h3>Riwayat Presensi</h3>
         <p>Pantau catatan kehadiran Anda pada setiap pertemuan praktikum.</p>
-        <span class="menu-status">Modul berikutnya</span>
-    </div>
+        <span class="menu-status">Buka Modul &rarr;</span>
+    </a>
 
     <div class="menu-card">
         <h3>Nilai Praktikum</h3>
