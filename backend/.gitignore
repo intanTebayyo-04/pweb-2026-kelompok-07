@@ -22,3 +22,9 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local backup files
+*.backup
+*.paket*-backup
+
+*-backup
