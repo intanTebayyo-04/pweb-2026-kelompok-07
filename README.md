@@ -96,6 +96,7 @@ php artisan test
 - Muhammad Alif Naufal Fatin — D121241097
 - Muhammad Unggul Putra Ribie — D121241005
 - Muhammad Fajar Rezki Ramadhan — D121241011
+- Anisah Raihanah Amar — D121241104
 
 ## Kolaborasi
 
