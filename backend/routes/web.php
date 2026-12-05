@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PracticumClassController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +33,18 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::patch('/admin/students/{student}/toggle-status', [StudentController::class, 'toggleStatus'])
         ->name('admin.students.toggle-status');
+        
+    // Kelas Praktikum (Anggota 4)
+    Route::resource('admin/classes', PracticumClassController::class)
+        ->parameters(['classes' => 'practicumClass'])
+        ->except(['destroy'])
+        ->names('admin.classes');
+
+    Route::post('/admin/classes/{practicumClass}/members', [PracticumClassController::class, 'assignStudent'])
+        ->name('admin.classes.members.store');
+
+    Route::post('/admin/classes/{practicumClass}/members/{membership}/transfer', [PracticumClassController::class, 'transferStudent'])
+        ->name('admin.classes.members.transfer');
 });
 
 // Dashboard Pengelola
