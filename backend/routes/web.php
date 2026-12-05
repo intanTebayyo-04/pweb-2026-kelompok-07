@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PracticumClassController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Mahasiswa\AttendanceController;
+use App\Http\Controllers\Pengelola\AttendanceController as PengelolaAttendanceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -52,6 +54,8 @@ Route::middleware(['auth', 'role:pengelola'])->group(function () {
     Route::get('/pengelola/dashboard', function () {
         return view('pengelola.dashboard');
     })->name('pengelola.dashboard');
+Route::get('/pengelola/attendances', [PengelolaAttendanceController::class, 'index'])->name('pengelola.attendances.index');
+    Route::post('/pengelola/attendances', [PengelolaAttendanceController::class, 'store'])->name('pengelola.attendances.store');
 });
 
 // Dashboard Mahasiswa
@@ -59,6 +63,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/mahasiswa/dashboard', function () {
         return view('mahasiswa.dashboard');
     })->name('mahasiswa.dashboard');
+Route::get('/mahasiswa/attendances', [AttendanceController::class, 'index'])->name('mahasiswa.attendances.index');
 });
 Route::middleware(['auth', 'role:pengelola'])->group(function () {
     Route::view('/admin/pengelola', 'admin.pengelola.index')->name('pengelola.index');
