@@ -41,6 +41,8 @@
     }
 
     .menu-card {
+        display: block;
+        text-decoration: none;
         padding: 22px;
         background: white;
         border: 1px solid #E5EAF1;
@@ -90,6 +92,12 @@
         font-size: 10px;
     }
 
+    .module-status.active {
+        background: #EAF2FB;
+        color: #3478C8;
+        font-weight: 600;
+    }
+
     @media (max-width: 600px) {
         .menu-grid {
             grid-template-columns: 1fr;
@@ -128,12 +136,12 @@
         <span class="module-status">Modul berikutnya</span>
     </div>
 
-    <div class="menu-card">
+    <a href="{{ route('pengelola.attendances.index') }}" class="menu-card">
         <div class="menu-icon">✓</div>
         <h3>Presensi Mahasiswa</h3>
         <p>Mengelola dan memantau kehadiran mahasiswa pada pertemuan.</p>
-        <span class="module-status">Modul berikutnya</span>
-    </div>
+        <span class="module-status active">Buka Modul &rarr;</span>
+    </a>
 
     <div class="menu-card">
         <div class="menu-icon">★</div>
