@@ -13,6 +13,9 @@ class Meeting extends Model
         'meeting_number',
         'meeting_date',
         'topic',
+        'start_time',
+        'end_time',
+        'status',
     ];
 
     protected function casts(): array
@@ -25,11 +28,17 @@ class Meeting extends Model
 
     public function practicumClass(): BelongsTo
     {
-        return $this->belongsTo(PracticumClass::class, 'class_id');
+        return $this->belongsTo(
+            PracticumClass::class,
+            'class_id'
+        );
     }
 
     public function attendances(): HasMany
     {
-        return $this->hasMany(Attendance::class, 'meeting_id');
+        return $this->hasMany(
+            Attendance::class,
+            'meeting_id'
+        );
     }
 }
