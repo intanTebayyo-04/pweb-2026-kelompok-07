@@ -122,6 +122,7 @@
 
 <div class="menu-grid">
 
+    {{-- Kelas Praktikum --}}
     <div class="menu-card">
         <div class="menu-icon">▦</div>
         <h3>Kelas Praktikum</h3>
@@ -129,20 +130,39 @@
         <span class="module-status">Modul berikutnya</span>
     </div>
 
-    <div class="menu-card">
-        <div class="menu-icon">▣</div>
-        <h3>Pertemuan Praktikum</h3>
-        <p>Mengelola jadwal dan pertemuan praktikum kelas.</p>
-        <span class="module-status">Modul berikutnya</span>
-    </div>
+    {{-- Pertemuan Praktikum --}}
+    <a href="{{ route('pengelola.meetings.index') }}"
+       class="menu-card">
 
-    <a href="{{ route('pengelola.attendances.index') }}" class="menu-card">
-        <div class="menu-icon">✓</div>
-        <h3>Presensi Mahasiswa</h3>
-        <p>Mengelola dan memantau kehadiran mahasiswa pada pertemuan.</p>
-        <span class="module-status active">Buka Modul &rarr;</span>
+        <div class="menu-icon">▣</div>
+
+        <h3>Pertemuan Praktikum</h3>
+
+        <p>Mengelola jadwal dan pertemuan praktikum kelas.</p>
+
+        <span class="module-status active">
+            Buka Modul &rarr;
+        </span>
+
     </a>
 
+    {{-- Presensi Mahasiswa --}}
+    <a href="{{ route('pengelola.attendances.index') }}"
+       class="menu-card">
+
+        <div class="menu-icon">✓</div>
+
+        <h3>Presensi Mahasiswa</h3>
+
+        <p>Mengelola dan memantau kehadiran mahasiswa pada pertemuan.</p>
+
+        <span class="module-status active">
+            Buka Modul &rarr;
+        </span>
+
+    </a>
+
+    {{-- Penilaian --}}
     <div class="menu-card">
         <div class="menu-icon">★</div>
         <h3>Penilaian</h3>
