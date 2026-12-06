@@ -65,5 +65,3 @@ Route::middleware(['auth', 'role:pengelola'])->group(function () {
 });
 
 require __DIR__.'/grades.php';
-
-require __DIR__.'/grades.php';
