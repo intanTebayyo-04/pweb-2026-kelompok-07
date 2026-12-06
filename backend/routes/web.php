@@ -1,9 +1,11 @@
+
 <?php
 
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PracticumClassController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Pengelola\MeetingController;
 use App\Http\Controllers\Mahasiswa\AttendanceController;
 use App\Http\Controllers\Pengelola\AttendanceController as PengelolaAttendanceController;
 use Illuminate\Support\Facades\Route;
@@ -27,7 +29,8 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 // Dashboard Admin
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/dashboard', [DashboardController::class, 'index'])
+        ->name('admin.dashboard');
 
     Route::resource('admin/students', StudentController::class)
         ->except(['show', 'destroy'])
@@ -35,7 +38,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::patch('/admin/students/{student}/toggle-status', [StudentController::class, 'toggleStatus'])
         ->name('admin.students.toggle-status');
-        
+
     // Kelas Praktikum (Anggota 4)
     Route::resource('admin/classes', PracticumClassController::class)
         ->parameters(['classes' => 'practicumClass'])
@@ -54,8 +57,21 @@ Route::middleware(['auth', 'role:pengelola'])->group(function () {
     Route::get('/pengelola/dashboard', function () {
         return view('pengelola.dashboard');
     })->name('pengelola.dashboard');
-Route::get('/pengelola/attendances', [PengelolaAttendanceController::class, 'index'])->name('pengelola.attendances.index');
-    Route::post('/pengelola/attendances', [PengelolaAttendanceController::class, 'store'])->name('pengelola.attendances.store');
+
+    // Manajemen Pertemuan Praktikum (Anggota 5)
+    Route::resource('pengelola/meetings', MeetingController::class)
+        ->names('pengelola.meetings');
+
+    // Halaman Pengelola
+    Route::view('/admin/pengelola', 'admin.pengelola.index')
+        ->name('pengelola.index');
+
+    // Manajemen Absensi Pengelola
+    Route::get('/pengelola/attendances', [PengelolaAttendanceController::class, 'index'])
+        ->name('pengelola.attendances.index');
+
+    Route::post('/pengelola/attendances', [PengelolaAttendanceController::class, 'store'])
+        ->name('pengelola.attendances.store');
 });
 
 // Dashboard Mahasiswa
@@ -63,8 +79,8 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/mahasiswa/dashboard', function () {
         return view('mahasiswa.dashboard');
     })->name('mahasiswa.dashboard');
-Route::get('/mahasiswa/attendances', [AttendanceController::class, 'index'])->name('mahasiswa.attendances.index');
-});
-Route::middleware(['auth', 'role:pengelola'])->group(function () {
-    Route::view('/admin/pengelola', 'admin.pengelola.index')->name('pengelola.index');
+
+    // Riwayat Absensi Mahasiswa
+    Route::get('/mahasiswa/attendances', [AttendanceController::class, 'index'])
+        ->name('mahasiswa.attendances.index');
 });
