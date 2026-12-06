@@ -97,6 +97,7 @@ php artisan test
 - Muhammad Unggul Putra Ribie — D121241005
 - Muhammad Fajar Rezki Ramadhan — D121241011
 - Anisah Raihanah Amar — D121241104
+- Yitro Ramba Bandaso -D121241010
 - Muhammad Fadhil Razak — D121241060
 
 ## Kolaborasi
