@@ -84,3 +84,5 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/mahasiswa/attendances', [AttendanceController::class, 'index'])
         ->name('mahasiswa.attendances.index');
 });
+
+require __DIR__.'/grades.php';
