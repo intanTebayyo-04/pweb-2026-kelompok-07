@@ -25,7 +25,8 @@
         color: #183B66;
         margin-bottom: 6px;
     }
-    .att-select {
+    .att-select,
+    .att-input {
         width: 100%;
         padding: 9px 12px;
         border: 1px solid #CBD5E1;
@@ -33,6 +34,13 @@
         font-size: 13px;
         color: #202B3C;
         background: #fff;
+        box-sizing: border-box;
+    }
+    .att-select:focus,
+    .att-input:focus {
+        outline: none;
+        border-color: #183B66;
+        box-shadow: 0 0 0 3px rgba(24, 59, 102, 0.08);
     }
     .att-tabs {
         display: flex;
@@ -62,7 +70,80 @@
         align-items: center;
         gap: 12px;
         flex-wrap: wrap;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
+    }
+    .att-search-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        background: #F8FAFC;
+        border: 1px solid #E5EAF1;
+        border-radius: 10px;
+    }
+    .att-search-controls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        flex: 1;
+        align-items: center;
+    }
+    .att-search-input-wrap {
+        position: relative;
+        flex: 1;
+        min-width: 220px;
+        max-width: 340px;
+    }
+    .att-search-input-wrap .att-input {
+        padding-left: 34px;
+    }
+    .att-search-icon {
+        position: absolute;
+        left: 11px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 13px;
+        color: #94A3B8;
+        pointer-events: none;
+    }
+    .att-status-select {
+        width: auto;
+        min-width: 170px;
+    }
+    .att-reset-btn {
+        padding: 8px 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        background: #fff;
+        color: #475569;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        display: none;
+    }
+    .att-reset-btn:hover {
+        background: #F1F5F9;
+        color: #183B66;
+    }
+    .att-search-count {
+        font-size: 12px;
+        color: #64748B;
+        white-space: nowrap;
+    }
+    .att-search-count strong {
+        color: #183B66;
+    }
+    .att-empty-row {
+        display: none;
+    }
+    .att-empty-row td {
+        text-align: center;
+        padding: 26px 12px;
+        color: #64748B;
+        font-size: 13px;
     }
     .att-meeting-meta {
         font-size: 12px;
@@ -283,6 +364,39 @@
                     </button>
                 </div>
 
+                <div class="att-search-bar">
+                    <div class="att-search-controls">
+                        <div class="att-search-input-wrap">
+                            <span class="att-search-icon">🔍</span>
+                            <input
+                                type="text"
+                                id="inputSearch"
+                                class="att-input"
+                                placeholder="Cari nama, NIM, atau prodi..."
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <select id="inputStatusFilter" class="att-select att-status-select">
+                            <option value="all">Semua Status</option>
+                            <option value="hadir">Hadir</option>
+                            <option value="izin">Izin</option>
+                            <option value="sakit">Sakit</option>
+                            <option value="alpa">Alpa</option>
+                            <option value="unsaved">Belum Disimpan</option>
+                        </select>
+
+                        <button type="button" id="inputResetBtn" class="att-reset-btn">
+                            Reset
+                        </button>
+                    </div>
+
+                    <div class="att-search-count">
+                        Menampilkan <strong id="inputVisibleCount">{{ $memberships->count() }}</strong>
+                        dari <strong>{{ $memberships->count() }}</strong> mahasiswa
+                    </div>
+                </div>
+
                 <form method="POST" action="{{ route('pengelola.attendances.store') }}">
                     @csrf
                     <input type="hidden" name="meeting_id" value="{{ $selectedMeeting->id }}">
@@ -304,8 +418,15 @@
                                     @php
                                         $record = $existingAttendances->get($membership->id);
                                         $currentStatus = old("attendances.{$membership->id}", $record?->status ?? 'hadir');
+                                        $searchText = strtolower(
+                                            ($membership->student->nim ?? '') . ' ' .
+                                            ($membership->student->full_name ?? '') . ' ' .
+                                            ($membership->student->program_studi ?? '')
+                                        );
                                     @endphp
-                                    <tr>
+                                    <tr class="att-input-row"
+                                        data-search="{{ $searchText }}"
+                                        data-saved="{{ $record ? '1' : '0' }}">
                                         <td>{{ $index + 1 }}</td>
                                         <td style="font-weight:600; color:#183B66;">{{ $membership->student->nim }}</td>
                                         <td>
@@ -339,6 +460,9 @@
                                         </td>
                                     </tr>
                                 @endforeach
+                                <tr id="inputEmptyRow" class="att-empty-row">
+                                    <td colspan="6">Tidak ada mahasiswa yang cocok dengan pencarian atau filter.</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -358,6 +482,36 @@
                     <p>Belum ada mahasiswa yang terdaftar pada kelas ini.</p>
                 </div>
             @else
+                <div class="att-search-bar">
+                    <div class="att-search-controls">
+                        <div class="att-search-input-wrap">
+                            <span class="att-search-icon">🔍</span>
+                            <input
+                                type="text"
+                                id="recapSearch"
+                                class="att-input"
+                                placeholder="Cari nama atau NIM mahasiswa..."
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <select id="recapThresholdFilter" class="att-select att-status-select">
+                            <option value="all">Semua Persentase</option>
+                            <option value="pass">Memenuhi (&ge; 75%)</option>
+                            <option value="low">Di Bawah 75%</option>
+                        </select>
+
+                        <button type="button" id="recapResetBtn" class="att-reset-btn">
+                            Reset
+                        </button>
+                    </div>
+
+                    <div class="att-search-count">
+                        Menampilkan <strong id="recapVisibleCount">{{ $recap['rows']->count() }}</strong>
+                        dari <strong>{{ $recap['rows']->count() }}</strong> mahasiswa
+                    </div>
+                </div>
+
                 <div class="att-table-wrap">
                     <table class="att-table">
                         <thead>
@@ -379,7 +533,15 @@
                         </thead>
                         <tbody>
                             @foreach ($recap['rows'] as $index => $row)
-                                <tr>
+                                @php
+                                    $recapSearchText = strtolower(
+                                        ($row['student']->nim ?? '') . ' ' .
+                                        ($row['student']->full_name ?? '')
+                                    );
+                                @endphp
+                                <tr class="att-recap-row"
+                                    data-search="{{ $recapSearchText }}"
+                                    data-percentage="{{ $row['percentage'] }}">
                                     <td>{{ $index + 1 }}</td>
                                     <td style="font-weight:600; color:#183B66;">{{ $row['student']->nim }}</td>
                                     <td>
@@ -407,6 +569,11 @@
                                     </td>
                                 </tr>
                             @endforeach
+                            <tr id="recapEmptyRow" class="att-empty-row">
+                                <td colspan="{{ 8 + $recap['meetings']->count() }}">
+                                    Tidak ada mahasiswa yang cocok dengan pencarian atau filter.
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -419,9 +586,115 @@
 @push('scripts')
 <script>
     function markAllPresent() {
-        document.querySelectorAll('.att-radio-pill input[value="hadir"]').forEach(function (radio) {
-            radio.checked = true;
+        document.querySelectorAll('.att-input-row').forEach(function (row) {
+            if (row.style.display === 'none') return;
+            const hadirRadio = row.querySelector('.att-radio-pill input[value="hadir"]');
+            if (hadirRadio) hadirRadio.checked = true;
         });
+
+        if (typeof window.applyInputFilter === 'function') {
+            window.applyInputFilter();
+        }
     }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Filter Tab Input Presensi
+        const inputSearch = document.getElementById('inputSearch');
+        const inputStatus = document.getElementById('inputStatusFilter');
+        const inputReset = document.getElementById('inputResetBtn');
+        const inputRows = Array.from(document.querySelectorAll('.att-input-row'));
+        const inputEmpty = document.getElementById('inputEmptyRow');
+        const inputVisibleCount = document.getElementById('inputVisibleCount');
+
+        if (inputSearch && inputRows.length > 0) {
+            const applyInputFilter = function () {
+                const keyword = inputSearch.value.trim().toLowerCase();
+                const status = inputStatus ? inputStatus.value : 'all';
+                let visible = 0;
+
+                inputRows.forEach(function (row) {
+                    const haystack = row.dataset.search || '';
+                    const isSaved = row.dataset.saved === '1';
+                    const checked = row.querySelector('input[type="radio"]:checked');
+                    const currentStatus = checked ? checked.value : '';
+
+                    const matchKeyword = keyword === '' || haystack.includes(keyword);
+                    const matchStatus =
+                        status === 'all' ||
+                        (status === 'unsaved' ? !isSaved : currentStatus === status);
+
+                    const show = matchKeyword && matchStatus;
+                    row.style.display = show ? '' : 'none';
+                    if (show) visible++;
+                });
+
+                if (inputVisibleCount) inputVisibleCount.textContent = visible;
+                if (inputEmpty) inputEmpty.style.display = visible === 0 ? 'table-row' : 'none';
+                if (inputReset) inputReset.style.display = (keyword !== '' || status !== 'all') ? 'inline-block' : 'none';
+            };
+
+            window.applyInputFilter = applyInputFilter;
+
+            inputSearch.addEventListener('input', applyInputFilter);
+            inputStatus?.addEventListener('change', applyInputFilter);
+            inputReset?.addEventListener('click', function () {
+                inputSearch.value = '';
+                if (inputStatus) inputStatus.value = 'all';
+                applyInputFilter();
+                inputSearch.focus();
+            });
+
+            inputRows.forEach(function (row) {
+                row.addEventListener('change', function () {
+                    if (inputStatus && inputStatus.value !== 'all' && inputStatus.value !== 'unsaved') {
+                        applyInputFilter();
+                    }
+                });
+            });
+        }
+
+        // Filter Tab Rekapitulasi Kehadiran
+        const recapSearch = document.getElementById('recapSearch');
+        const recapThreshold = document.getElementById('recapThresholdFilter');
+        const recapReset = document.getElementById('recapResetBtn');
+        const recapRows = Array.from(document.querySelectorAll('.att-recap-row'));
+        const recapEmpty = document.getElementById('recapEmptyRow');
+        const recapVisibleCount = document.getElementById('recapVisibleCount');
+
+        if (recapSearch && recapRows.length > 0) {
+            const applyRecapFilter = function () {
+                const keyword = recapSearch.value.trim().toLowerCase();
+                const threshold = recapThreshold ? recapThreshold.value : 'all';
+                let visible = 0;
+
+                recapRows.forEach(function (row) {
+                    const haystack = row.dataset.search || '';
+                    const pct = parseFloat(row.dataset.percentage || '0');
+
+                    const matchKeyword = keyword === '' || haystack.includes(keyword);
+                    const matchThreshold =
+                        threshold === 'all' ||
+                        (threshold === 'pass' ? pct >= 75 : pct < 75);
+
+                    const show = matchKeyword && matchThreshold;
+                    row.style.display = show ? '' : 'none';
+                    if (show) visible++;
+                });
+
+                if (recapVisibleCount) recapVisibleCount.textContent = visible;
+                if (recapEmpty) recapEmpty.style.display = visible === 0 ? 'table-row' : 'none';
+                if (recapReset) recapReset.style.display = (keyword !== '' || threshold !== 'all') ? 'inline-block' : 'none';
+            };
+
+            recapSearch.addEventListener('input', applyRecapFilter);
+            recapThreshold?.addEventListener('change', applyRecapFilter);
+            recapReset?.addEventListener('click', function () {
+                recapSearch.value = '';
+                if (recapThreshold) recapThreshold.value = 'all';
+                applyRecapFilter();
+                recapSearch.focus();
+            });
+        }
+    });
 </script>
 @endpush
