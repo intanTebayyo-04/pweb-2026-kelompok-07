@@ -131,25 +131,6 @@
             font-size: 16px;
         }
 
-        .nav-disabled {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-height: 44px;
-            margin-bottom: 5px;
-            padding: 11px 13px;
-            border-radius: 9px;
-            color: #91A8C2;
-            font-size: 12px;
-            cursor: default;
-        }
-
-        .coming-soon {
-            margin-left: auto;
-            font-size: 9px;
-            color: #AFC3DA;
-        }
-
         .sidebar-bottom {
             flex-shrink: 0;
             padding-top: 13px;
@@ -363,27 +344,27 @@
 
     $menus = match ($role) {
         'admin' => [
-            ['label' => 'Dashboard', 'icon' => '⌂', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard'],
-            ['label' => 'Data Mahasiswa', 'icon' => '♙', 'route' => 'admin.students.index', 'active' => 'admin.students.*'],
-            ['label' => 'Nomor Seri', 'icon' => '▣', 'route' => 'admin.serial-numbers.index', 'active' => 'admin.serial-numbers.*'],
-            ['label' => 'Data Pengelola', 'icon' => '♧', 'route' => 'admin.pengelola.index', 'active' => 'admin.pengelola.*'],
-            ['label' => 'Data Praktikum', 'icon' => '▤', 'route' => 'admin.practicums.index', 'active' => 'admin.practicums.*'],
-            ['label' => 'Periode Akademik', 'icon' => '▦', 'route' => 'admin.academic-periods.index', 'active' => 'admin.academic-periods.*'],
-            ['label' => 'Kelas Praktikum', 'icon' => '▥', 'route' => 'admin.classes.index', 'active' => 'admin.classes.*'],
-            ['label' => 'Pengaturan Akademik', 'icon' => '⚙', 'route' => 'admin.settings.index', 'active' => 'admin.settings.*'],
+            ['label' => 'Dashboard', 'icon' => '⌂', 'route' => 'admin.dashboard', 'url' => '/admin/dashboard', 'active' => 'admin.dashboard'],
+            ['label' => 'Data Mahasiswa', 'icon' => '♙', 'route' => 'admin.students.index', 'url' => '/admin/students', 'active' => 'admin.students.*'],
+            ['label' => 'Nomor Seri', 'icon' => '▣', 'route' => 'admin.serial-numbers.index', 'url' => '/admin/serial-numbers', 'active' => 'admin.serial-numbers.*'],
+            ['label' => 'Data Pengelola', 'icon' => '♧', 'route' => 'admin.pengelola.index', 'url' => '/admin/pengelola', 'active' => 'admin.pengelola.*'],
+            ['label' => 'Data Praktikum', 'icon' => '▤', 'route' => 'admin.practicums.index', 'url' => '/admin/practicums', 'active' => 'admin.practicums.*'],
+            ['label' => 'Periode Akademik', 'icon' => '▦', 'route' => 'admin.academic-periods.index', 'url' => '/admin/academic-periods', 'active' => 'admin.academic-periods.*'],
+            ['label' => 'Kelas Praktikum', 'icon' => '▥', 'route' => 'admin.classes.index', 'url' => '/admin/classes', 'active' => 'admin.classes.*'],
+            ['label' => 'Pengaturan Akademik', 'icon' => '⚙', 'route' => 'admin.settings.index', 'url' => '/admin/settings', 'active' => 'admin.settings.*'],
         ],
         'pengelola' => [
-            ['label' => 'Dashboard', 'icon' => '⌂', 'route' => 'pengelola.dashboard', 'active' => 'pengelola.dashboard'],
-            ['label' => 'Kelas yang Ditugaskan', 'icon' => '▦', 'route' => 'pengelola.classes.index', 'active' => 'pengelola.classes.*'],
-            ['label' => 'Pertemuan Praktikum', 'icon' => '▤', 'route' => 'pengelola.meetings.index', 'active' => 'pengelola.meetings.*'],
-            ['label' => 'Presensi Mahasiswa', 'icon' => '✓', 'route' => 'pengelola.attendances.index', 'active' => 'pengelola.attendances.*'],
-            ['label' => 'Penilaian', 'icon' => '☆', 'route' => 'pengelola.grades.index', 'active' => 'pengelola.grades.*'],
+            ['label' => 'Dashboard', 'icon' => '⌂', 'route' => 'pengelola.dashboard', 'url' => '/pengelola/dashboard', 'active' => 'pengelola.dashboard'],
+            ['label' => 'Kelas yang Ditugaskan', 'icon' => '▦', 'route' => 'pengelola.classes.index', 'url' => '/pengelola/classes', 'active' => 'pengelola.classes.*'],
+            ['label' => 'Pertemuan Praktikum', 'icon' => '▤', 'route' => 'pengelola.meetings.index', 'url' => '/pengelola/meetings', 'active' => 'pengelola.meetings.*'],
+            ['label' => 'Presensi Mahasiswa', 'icon' => '✓', 'route' => 'pengelola.attendances.index', 'url' => '/pengelola/attendances', 'active' => 'pengelola.attendances.*'],
+            ['label' => 'Penilaian', 'icon' => '☆', 'route' => 'pengelola.grades.index', 'url' => '/pengelola/grades', 'active' => 'pengelola.grades.*'],
         ],
         'mahasiswa' => [
-            ['label' => 'Dashboard', 'icon' => '⌂', 'route' => 'mahasiswa.dashboard', 'active' => 'mahasiswa.dashboard'],
-            ['label' => 'Informasi Kelas', 'icon' => '▦', 'route' => 'mahasiswa.classes.index', 'active' => 'mahasiswa.classes.*'],
-            ['label' => 'Riwayat Presensi', 'icon' => '✓', 'route' => 'mahasiswa.attendances.index', 'active' => 'mahasiswa.attendances.*'],
-            ['label' => 'Hasil Penilaian', 'icon' => '☆', 'route' => 'mahasiswa.grades.index', 'active' => 'mahasiswa.grades.*'],
+            ['label' => 'Dashboard', 'icon' => '⌂', 'route' => 'mahasiswa.dashboard', 'url' => '/mahasiswa/dashboard', 'active' => 'mahasiswa.dashboard'],
+            ['label' => 'Informasi Kelas', 'icon' => '▦', 'route' => 'mahasiswa.classes.index', 'url' => '/mahasiswa/classes', 'active' => 'mahasiswa.classes.*'],
+            ['label' => 'Riwayat Presensi', 'icon' => '✓', 'route' => 'mahasiswa.attendances.index', 'url' => '/mahasiswa/attendances', 'active' => 'mahasiswa.attendances.*'],
+            ['label' => 'Hasil Penilaian', 'icon' => '☆', 'route' => 'mahasiswa.grades.index', 'url' => '/mahasiswa/grades', 'active' => 'mahasiswa.grades.*'],
         ],
         default => [],
     };
@@ -402,19 +383,18 @@
 
     <nav class="sidebar-nav">
         @foreach ($menus as $menu)
-            @if (!empty($menu['route']) && \Illuminate\Support\Facades\Route::has($menu['route']))
-                <a href="{{ route($menu['route']) }}"
-                   class="nav-link {{ request()->routeIs($menu['active'] ?? '') ? 'active' : '' }}">
-                    <span class="nav-icon">{{ $menu['icon'] }}</span>
-                    <span>{{ $menu['label'] }}</span>
-                </a>
-            @else
-                <div class="nav-disabled" title="Modul belum tersedia">
-                    <span class="nav-icon">{{ $menu['icon'] }}</span>
-                    <span>{{ $menu['label'] }}</span>
-                    <span class="coming-soon">Segera</span>
-                </div>
-            @endif
+            @php
+                $href = (!empty($menu['route']) && \Illuminate\Support\Facades\Route::has($menu['route']))
+                    ? route($menu['route'])
+                    : url($menu['url'] ?? '#');
+                $isActive = request()->routeIs($menu['active'] ?? '')
+                    || request()->is(ltrim($menu['url'] ?? '', '/') . '*');
+            @endphp
+
+            <a href="{{ $href }}" class="nav-link {{ $isActive ? 'active' : '' }}">
+                <span class="nav-icon">{{ $menu['icon'] }}</span>
+                <span>{{ $menu['label'] }}</span>
+            </a>
         @endforeach
     </nav>
 
@@ -432,7 +412,7 @@
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit" class="logout-button">
-                â†ª Keluar dari Sistem
+                ↩ Keluar dari Sistem
             </button>
         </form>
     </div>
@@ -448,7 +428,7 @@
                     type="button"
                     aria-label="Buka navigasi"
                     aria-expanded="false">
-                â˜°
+                ☰
             </button>
 
             <div>
@@ -514,4 +494,3 @@
 
 </body>
 </html>
-
